@@ -32,7 +32,7 @@ function scrape(env = {}) {
         WAHKIAKUM_BASE_URL: mock.baseUrl,
         WAHKIAKUM_RETRY_DELAY_MS: '5',
         WAHKIAKUM_REQUEST_GAP_MS: '0',
-        ALLOW_FRESH_START: '', CONFIRM_ZERO: '',
+        ALLOW_FRESH_START: '', CONFIRM_ZERO: '', WAHKIAKUM_APPROVED_RELEASES: '',
         ...env,
       },
     }, (err, stdout, stderr) => resolve({ code: err ? err.code : 0, out: stdout + stderr }));
@@ -154,6 +154,73 @@ test('gone from list but detail says IN CUSTODY: not released, exit 2, released 
   const b2 = byBn(B.bookingNumber);
   assert.equal(b2.status, 'released');
   assert.equal(b2.releasedAt, b1.missingSince);
+});
+
+test('approved release: stuck for runs (detail says IN CUSTODY), then released as detected at first-missing time, exit 0', async () => {
+  mock.state.roster = [A, B];
+  await fresh();
+  mock.state.roster = [A];
+  mock.state.detainedNotListed = [B];
+  assert.equal((await scrape()).code, 2);
+  assert.equal((await scrape()).code, 2);
+  const stuck = byBn(B.bookingNumber);
+  assert.equal(stuck.status, 'in_custody');
+
+  const r = await scrape({ WAHKIAKUM_APPROVED_RELEASES: B.bookingNumber });
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /approved by hand/);
+  const b = byBn(B.bookingNumber);
+  assert.equal(b.status, 'released');
+  assert.equal(b.releaseSource, 'detected');
+  assert.equal(b.releasedAt, stuck.missingSince);
+  assert.equal(b.missingSince, undefined);
+  assert.equal(read('status.json').inCustody, 1);
+  assert.equal(read('status.json').warnings, 0);
+  assert.equal(read('change_log.json').length, 2);
+
+  // Next run: nothing left to do, no detail fetch for B, still exit 0.
+  mock.hits = [];
+  assert.equal((await scrape({ WAHKIAKUM_APPROVED_RELEASES: B.bookingNumber })).code, 0);
+  assert.ok(!mock.hits.some(h => h.includes(B.bookingNumber)), 'B not fetched again');
+  assert.deepEqual(byBn(B.bookingNumber), b);
+});
+
+test('approved release still on the list: left in custody', async () => {
+  mock.state.roster = [A, B];
+  await fresh();
+  const r = await scrape({ WAHKIAKUM_APPROVED_RELEASES: B.bookingNumber });
+  assert.equal(r.code, 0, r.out);
+  assert.equal(byBn(B.bookingNumber).status, 'in_custody');
+});
+
+test('approved release that comes back on the list: reversed, old release kept', async () => {
+  mock.state.roster = [A, B];
+  await fresh();
+  mock.state.roster = [A];
+  mock.state.detainedNotListed = [B];
+  await scrape({ WAHKIAKUM_APPROVED_RELEASES: B.bookingNumber });
+  const released = byBn(B.bookingNumber);
+  assert.equal(released.status, 'released');
+  mock.state.roster = [A, B];
+  mock.state.detainedNotListed = [];
+  const r = await scrape({ WAHKIAKUM_APPROVED_RELEASES: B.bookingNumber });
+  assert.equal(r.code, 0, r.out);
+  const back = byBn(B.bookingNumber);
+  assert.equal(back.status, 'in_custody');
+  assert.equal(back.releaseReversals.length, 1);
+  assert.equal(back.releaseReversals[0].releasedAt, released.releasedAt);
+  assert.equal(back.releaseReversals[0].releaseSource, 'detected');
+});
+
+test('approved release does not skip the empty-roster wait', async () => {
+  mock.state.roster = [B];
+  await fresh();
+  mock.state.roster = [];
+  const r = await scrape({ WAHKIAKUM_APPROVED_RELEASES: B.bookingNumber });
+  assert.equal(r.code, 0, r.out);
+  assert.equal(byBn(B.bookingNumber).status, 'in_custody');
+  assert.equal((await scrape({ WAHKIAKUM_APPROVED_RELEASES: B.bookingNumber })).code, 0);
+  assert.equal(byBn(B.bookingNumber).status, 'released');
 });
 
 test('gone from list and detail fetch fails: not released, exit 2, retried next run', async () => {

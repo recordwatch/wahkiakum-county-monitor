@@ -52,6 +52,13 @@ by the current network policy. Never mark a check done that couldn't run.
 - [ ] **Released / Release Date fields**: blank on every in-custody page and list
       row seen. If either is ever filled in, the scraper warns (exit 2) and stores
       the raw value; decide then whether it's a real county release date.
+- [ ] **B2600081 approved release** (decided 2026-12-02): off the list since
+      2026-11-24 10:37 while its detail page still says IN CUSTODY, so every run
+      exited 2 and `.github/scrape-health.json` sat at `alerted: true` since 11/25
+      (health was blind). After the next real run, confirm: B2600081 `released`,
+      `releaseSource: detected`, `releasedAt` 2026-11-24T10:37:11-08:00; status.json
+      `inCustody` 6 = `countyTotal`, `warnings` 0; scrape-health.json `alerted: false`;
+      19 rows before and after.
 - [x] **chargeMap.js** — decided 2026-11-05: "ATTEMPT MURDER" stays in Homicide.
       No change (Kitsap's copy is unchanged too).
 
@@ -102,6 +109,10 @@ by the gap and can miss short stays entirely.
   detail page also says RELEASED. An empty roster after a non-empty one waits
   for a second empty run (override `CONFIRM_ZERO=1`). The release time is the
   first run they were missing either way.
+  Exception: `APPROVED_RELEASES` in `scrape.js` lists bookings the user decided
+  to release without that check (list and detail disagree for good). They're
+  released as `detected` at the first-missing time; reappearance still reverses
+  them. Add to it only on the user's say-so (B2600081, 2026-12-02).
 - Detail fetch fails or disagrees with the list → keep the previous snapshot,
   retry next run, exit 2 (data still written, run shows red).
 - Reappearance reverses the release and keeps the old one in `releaseReversals`.
