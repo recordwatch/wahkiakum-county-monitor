@@ -31,6 +31,17 @@ const STATS_FILE  = path.join(DATA_DIR, 'stats.json');
 
 class DataError extends Error {}
 
+// Bookings the user decided to release by hand because the list and the detail
+// page disagree for good (off the list, detail still says IN CUSTODY). Released
+// as 'detected' at the first run they were missing, like any other release.
+// Only applies while the booking is off the list; if it comes back, the normal
+// reappearance path reverses it. WAHKIAKUM_APPROVED_RELEASES (comma list)
+// replaces this list in tests.
+//   B2600081: off the list since 2026-11-24 10:37; decided 2026-12-02.
+const APPROVED_RELEASES = new Set(
+  (process.env.WAHKIAKUM_APPROVED_RELEASES ?? 'B2600081').split(',').map(s => s.trim()).filter(Boolean)
+);
+
 // Strict read: a missing file is only OK with ALLOW_FRESH_START=1, and a file
 // that exists but doesn't parse is never OK. Falling back to empty here would
 // overwrite the whole history on the next write.
@@ -187,6 +198,15 @@ export async function run() {
     // Cross-check each disappearance against its detail page before releasing.
     for (const rec of missing) {
       rec.missingSince = rec.missingSince || now;
+      if (APPROVED_RELEASES.has(rec.bookingNumber)) {
+        rec.status = 'released';
+        rec.releasedAt = rec.missingSince;
+        rec.releaseSource = 'detected';
+        delete rec.missingSince;
+        released++;
+        console.log(`  RELEASED: ${rec.bookingNumber} (detected; approved by hand, detail page not checked; last seen ${rec.lastSeenInCustodyAt})`);
+        continue;
+      }
       await delay(REQUEST_GAP_MS);
       let d;
       try {
