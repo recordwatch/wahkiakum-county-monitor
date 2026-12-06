@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:37:13-08:00",
+  "generatedAt": "2026-12-06T13:07:20-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
@@ -103,6 +103,10 @@
         "count": 2
       },
       {
+        "label": "Domestic Violence",
+        "count": 1
+      },
+      {
         "label": "Stalking",
         "count": 1
       },
@@ -171,42 +175,42 @@
     ]
   },
   "chargeLevels": {
-    "n": 32,
+    "n": 33,
     "rows": [
       {
         "label": "U",
         "count": 10,
-        "pct": 31.3
+        "pct": 30.3
       },
       {
         "label": "G",
         "count": 5,
-        "pct": 15.6
+        "pct": 15.2
       },
       {
         "label": "A",
         "count": 5,
-        "pct": 15.6
+        "pct": 15.2
+      },
+      {
+        "label": "B",
+        "count": 4,
+        "pct": 12.1
       },
       {
         "label": "Unknown",
         "count": 4,
-        "pct": 12.5
+        "pct": 12.1
       },
       {
         "label": "M",
         "count": 4,
-        "pct": 12.5
-      },
-      {
-        "label": "B",
-        "count": 3,
-        "pct": 9.4
+        "pct": 12.1
       },
       {
         "label": "F",
         "count": 1,
-        "pct": 3.1
+        "pct": 3
       }
     ],
     "unit": "charges",
