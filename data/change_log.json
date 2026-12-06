@@ -1,5 +1,56 @@
 [
   {
+    "bookingNumber": "B2600088",
+    "inmateId": "A03749",
+    "firstSeen": "2026-12-06T12:37:13-08:00",
+    "seenOnFirstRun": false,
+    "status": "in_custody",
+    "releasedAt": null,
+    "releaseSource": null,
+    "lastSeenInCustodyAt": "2026-12-06T12:37:13-08:00",
+    "releaseReversals": [],
+    "charges": [
+      {
+        "violation": "9A.36.050(2) - RECKLESS ENDANGERMENT",
+        "cleared": false,
+        "level": "G",
+        "addDesc": "DOMESTIC VIOLENCE",
+        "obts": null,
+        "warrantNumber": null,
+        "endOfSentence": null,
+        "clearance": null,
+        "arrestAgency": "WCSO",
+        "caseNumber": null,
+        "arrestDate": "2026-12-06",
+        "courtType": null,
+        "courtCase": null,
+        "nextCourtDate": null,
+        "bondBailType": null,
+        "bondGroup": "0",
+        "bondAmount": 0,
+        "cashAmount": 0,
+        "bondCo": null
+      }
+    ],
+    "detailStatus": "ok",
+    "name": "BLAIN, JOHN FRANKLIN",
+    "firstName": "JOHN",
+    "lastName": "BLAIN",
+    "middleName": "FRANKLIN",
+    "race": "W",
+    "sex": "M",
+    "bookingDate": "2026-12-06",
+    "schedRelease": null,
+    "location": null,
+    "countyReleased": null,
+    "age": 25,
+    "hair": "BLN",
+    "eyes": "BRO",
+    "height": "507",
+    "weight": 140,
+    "detailFetchedAt": "2026-12-06T12:37:13-08:00"
+  },
+  {
     "bookingNumber": "B2600087",
     "inmateId": "A03975",
     "firstSeen": "2026-12-01T20:37:15-08:00",
@@ -7,7 +58,7 @@
     "status": "in_custody",
     "releasedAt": null,
     "releaseSource": null,
-    "lastSeenInCustodyAt": "2026-12-06T12:07:13-08:00",
+    "lastSeenInCustodyAt": "2026-12-06T12:37:13-08:00",
     "releaseReversals": [],
     "charges": [
       {
@@ -48,7 +99,7 @@
     "eyes": "BRO",
     "height": "604",
     "weight": 180,
-    "detailFetchedAt": "2026-12-06T12:07:13-08:00"
+    "detailFetchedAt": "2026-12-06T12:37:13-08:00"
   },
   {
     "bookingNumber": "B2600086",
@@ -109,7 +160,7 @@
     "status": "in_custody",
     "releasedAt": null,
     "releaseSource": null,
-    "lastSeenInCustodyAt": "2026-12-06T12:07:13-08:00",
+    "lastSeenInCustodyAt": "2026-12-06T12:37:13-08:00",
     "releaseReversals": [],
     "charges": [
       {
@@ -150,7 +201,7 @@
     "eyes": "BLU",
     "height": "600",
     "weight": 185,
-    "detailFetchedAt": "2026-12-06T12:07:13-08:00"
+    "detailFetchedAt": "2026-12-06T12:37:13-08:00"
   },
   {
     "bookingNumber": "B2600084",
@@ -406,7 +457,7 @@
     "status": "in_custody",
     "releasedAt": null,
     "releaseSource": null,
-    "lastSeenInCustodyAt": "2026-12-06T12:07:13-08:00",
+    "lastSeenInCustodyAt": "2026-12-06T12:37:13-08:00",
     "releaseReversals": [],
     "charges": [
       {
@@ -447,7 +498,7 @@
     "eyes": "BLU",
     "height": "603",
     "weight": 206,
-    "detailFetchedAt": "2026-12-06T12:07:13-08:00"
+    "detailFetchedAt": "2026-12-06T12:37:13-08:00"
   },
   {
     "bookingNumber": "B2600079",
@@ -856,7 +907,7 @@
     "status": "in_custody",
     "releasedAt": null,
     "releaseSource": null,
-    "lastSeenInCustodyAt": "2026-12-06T12:07:13-08:00",
+    "lastSeenInCustodyAt": "2026-12-06T12:37:13-08:00",
     "releaseReversals": [],
     "charges": [
       {
@@ -918,7 +969,7 @@
     "eyes": "BRO",
     "height": "505",
     "weight": 125,
-    "detailFetchedAt": "2026-12-06T12:07:13-08:00"
+    "detailFetchedAt": "2026-12-06T12:37:13-08:00"
   },
   {
     "bookingNumber": "B2600066",
@@ -1000,7 +1051,7 @@
     "status": "in_custody",
     "releasedAt": null,
     "releaseSource": null,
-    "lastSeenInCustodyAt": "2026-12-06T12:07:13-08:00",
+    "lastSeenInCustodyAt": "2026-12-06T12:37:13-08:00",
     "releaseReversals": [],
     "charges": [
       {
@@ -1167,7 +1218,7 @@
     "eyes": "BRO",
     "height": "603",
     "weight": 210,
-    "detailFetchedAt": "2026-12-06T12:07:13-08:00"
+    "detailFetchedAt": "2026-12-06T12:37:13-08:00"
   },
   {
     "bookingNumber": "B2500087",
@@ -1177,7 +1228,7 @@
     "status": "in_custody",
     "releasedAt": null,
     "releaseSource": null,
-    "lastSeenInCustodyAt": "2026-12-06T12:07:13-08:00",
+    "lastSeenInCustodyAt": "2026-12-06T12:37:13-08:00",
     "releaseReversals": [],
     "charges": [
       {
@@ -1218,6 +1269,6 @@
     "eyes": "HAZ",
     "height": "600",
     "weight": 190,
-    "detailFetchedAt": "2026-12-06T12:07:13-08:00"
+    "detailFetchedAt": "2026-12-06T12:37:13-08:00"
   }
 ]
