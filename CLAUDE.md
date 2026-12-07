@@ -52,13 +52,13 @@ by the current network policy. Never mark a check done that couldn't run.
 - [ ] **Released / Release Date fields**: blank on every in-custody page and list
       row seen. If either is ever filled in, the scraper warns (exit 2) and stores
       the raw value; decide then whether it's a real county release date.
-- [ ] **B2600081 approved release** (decided 2026-12-02): off the list since
-      2026-11-24 10:37 while its detail page still says IN CUSTODY, so every run
-      exited 2 and `.github/scrape-health.json` sat at `alerted: true` since 11/25
-      (health was blind). After the next real run, confirm: B2600081 `released`,
-      `releaseSource: detected`, `releasedAt` 2026-11-24T10:37:11-08:00; status.json
-      `inCustody` 6 = `countyTotal`, `warnings` 0; scrape-health.json `alerted: false`;
-      19 rows before and after.
+- [x] **B2600081 approved release** (decided 2026-12-02): off the list since
+      2026-11-24 10:37 while its detail page still said IN CUSTODY, so every run
+      exited 2 and health was blind from 11/25. Verified 2026-12-03, first run after
+      the merge (11:37Z, data commit `4912dcf`): green, B2600081 `released`,
+      `releaseSource: detected`, `releasedAt` 2026-11-24T10:37:11-08:00; inCustody 6 =
+      countyTotal 6, warnings 0; `alerted: false`; 19 rows before and after.
+      Still released on 2026-12-07 (no reversal; 20 rows after one new booking).
 - [x] **chargeMap.js** — decided 2026-11-05: "ATTEMPT MURDER" stays in Homicide.
       No change (Kitsap's copy is unchanged too).
 
