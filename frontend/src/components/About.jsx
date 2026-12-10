@@ -1,7 +1,6 @@
 export default function About() {
   return (
-    <div className="stats-card about">
-      <h3 className="stats-section-title">About this site</h3>
+    <div className="about">
       <p>
         This is an independent monitor of the Wahkiakum County jail roster. It is not run by or
         affiliated with Wahkiakum County or its Sheriff's Office. Inclusion on this site means a

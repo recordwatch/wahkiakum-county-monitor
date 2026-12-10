@@ -89,3 +89,23 @@ const RACE = { W: 'White', B: 'Black', H: 'Hispanic', I: 'Native American', A: '
 const SEX = { M: 'Male', F: 'Female', U: 'Unknown' };
 export const formatRace = c => (c ? RACE[c.toUpperCase()] || c : null);
 export const formatSex = c => (c ? SEX[c.toUpperCase()] || c : null);
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/**
+ * "2026-12-09" → "Wednesday, December 9" (year added when it isn't this
+ * year in Pacific), for day headings. Worked out from the digits with
+ * Sakamoto's weekday formula, so no Date object reads the date-only string.
+ */
+export function dayHeading(isoDate, today = pacificDay(new Date().toISOString())) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || '');
+  if (!m) return 'Date unknown';
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return 'Date unknown';
+  const t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+  const yy = mo < 3 ? y - 1 : y;
+  const wd = (yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) + t[mo - 1] + d) % 7;
+  const label = `${WEEKDAYS[wd]}, ${MONTHS[mo - 1]} ${d}`;
+  return today && today.slice(0, 4) === m[1] ? label : `${label}, ${y}`;
+}

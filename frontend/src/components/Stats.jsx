@@ -37,13 +37,17 @@ function CountTable({ rows, showPct = false }) {
   )
 }
 
-function Box({ num, label, sub }) {
+// Summary numbers in the ledger card, as on Mason's stats page.
+function Ledger({ children }) {
+  return <div className="ledger-card"><table className="ledger"><tbody>{children}</tbody></table></div>
+}
+
+function Box({ num, label, sub, gold }) {
   return (
-    <div className="stat-box">
-      <div className="stat-box-num">{num ?? '—'}</div>
-      <div className="stat-box-label">{label}</div>
-      {sub && <div className="stat-box-sub">{sub}</div>}
-    </div>
+    <tr>
+      <th scope="row">{label}{sub && <span>{sub}</span>}</th>
+      <td className={gold ? 'serif gold' : 'serif'}>{num ?? '—'}</td>
+    </tr>
   )
 }
 
@@ -52,17 +56,15 @@ export default function Stats({ data: s }) {
   const range = s.bookingDateRange
   return (
     <div className="stats-page">
-      <div className="stats-header">
-        <h2>Jail Statistics</h2>
-        <p className="stats-subtitle">
-          As of {formatDateTime(s.generatedAt)} · monitoring since {formatDateTime(s.trackingSince)}
+      <section className="lede" aria-label="Jail Statistics">
+        <p className="serif">
+          Jail Statistics
+          <span className="lede-sub">As of {formatDateTime(s.generatedAt)} · monitoring since {formatDateTime(s.trackingSince)}</span>
+          {range?.from && (
+            <span className="lede-sub">Booking dates {formatCountyDate(range.from)} – {formatCountyDate(range.to)}</span>
+          )}
         </p>
-        {range?.from && (
-          <p className="stats-subtitle">
-            Booking dates {formatCountyDate(range.from)} – {formatCountyDate(range.to)}
-          </p>
-        )}
-      </div>
+      </section>
 
       <div className="notice">
         This is a very small jail (usually under ten people), so every number here rests on a handful
@@ -71,12 +73,12 @@ export default function Stats({ data: s }) {
       </div>
 
       <Card title="Overview">
-        <div className="stat-boxes">
+        <Ledger>
           <Box num={c.total} label="Bookings seen" />
-          <Box num={c.inCustody} label="In custody" />
+          <Box num={c.inCustody} label="In custody" gold />
           <Box num={c.released} label="Released" />
           <Box num={c.launchCohort} label="Already held on day one" />
-        </div>
+        </Ledger>
       </Card>
 
       <Card
@@ -120,11 +122,11 @@ export default function Stats({ data: s }) {
       </Card>
 
       <Card title="Bail set" n={s.bail.n} note={s.bail.note}>
-        <div className="stat-boxes">
+        <Ledger>
           <Box num={s.bail.withBailSet} label="With bail set" />
           <Box num={s.bail.noBailAmount} label="No bail amount" />
           <Box num={formatMoney(s.bail.median)} label="Median (highest per booking)" />
-        </div>
+        </Ledger>
       </Card>
 
       <div className="stats-grid-2">
@@ -132,10 +134,10 @@ export default function Stats({ data: s }) {
           <CountTable rows={s.bookingsByMonth.rows.map(r => ({ label: r.month, count: r.count }))} />
         </Card>
         <Card title="Repeat bookings" note={s.repeatBookings.note}>
-          <div className="stat-boxes">
+          <Ledger>
             <Box num={s.repeatBookings.people} label="People" />
             <Box num={s.repeatBookings.withMoreThanOneBooking} label="Booked more than once" />
-          </div>
+          </Ledger>
         </Card>
       </div>
     </div>
