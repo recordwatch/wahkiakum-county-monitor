@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { HashRouter, Routes, Route, NavLink } from 'react-router-dom'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import StatBar from './components/StatBar'
 import BookingCard from './components/BookingCard'
@@ -7,7 +7,7 @@ import HistoryLog from './components/HistoryLog'
 import Stats from './components/Stats'
 import About from './components/About'
 import Footer from './components/Footer'
-import { formatCountyDate, pacificDay } from './format'
+import { dayHeading, pacificDay } from './format'
 
 function useJSON(file) {
   const [state, setState] = useState({ data: null, error: null })
@@ -22,26 +22,29 @@ function useJSON(file) {
   return state
 }
 
-function Nav({ search, setSearch, showSearch = true }) {
+// The lede under the masthead (Mason's roster page layout): the in-custody
+// sentence or a page title, then the name search where the page has one.
+// The page links themselves are in the masthead (Header.jsx).
+function Lede({ status, title, search, setSearch }) {
   return (
-    <div className="controls">
-      {showSearch && (
-        <input
-          type="text"
-          placeholder="Search by name..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          className="search-input"
-        />
+    <section className="lede" aria-label={title ? title.text : 'Search'}>
+      {title
+        ? <p className="serif">{title.text}{title.sub && <span className="lede-sub">{title.sub}</span>}</p>
+        : status && <StatBar status={status} />}
+      {setSearch && (
+        <>
+          <label className="sr-only" htmlFor="name-search">Search by name</label>
+          <input
+            id="name-search"
+            type="search"
+            placeholder="Search by name..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            className="search-input"
+          />
+        </>
       )}
-      <div className="filter-tabs">
-        <NavLink to="/" end>In Custody</NavLink>
-        <NavLink to="/released">Released</NavLink>
-        <NavLink to="/history">History</NavLink>
-        <NavLink to="/stats">Stats</NavLink>
-        <NavLink to="/about">About</NavLink>
-      </div>
-    </div>
+    </section>
   )
 }
 
@@ -54,7 +57,6 @@ function Layout({ children, status }) {
   return (
     <div className="app">
       <Header />
-      {status && <StatBar status={status} />}
       {children}
       <Footer status={status} />
     </div>
@@ -80,10 +82,10 @@ function CardList({ entries, groupKey, groupLabel, emptyText }) {
     <div className="log">
       <div className="log-count">{entries.length} record{entries.length !== 1 ? 's' : ''}</div>
       {groupBy(entries, groupKey).map(g => (
-        <div key={g.key}>
-          <div className="date-separator">{groupLabel(g.key)}</div>
+        <section key={g.key}>
+          <h2 className="date-label serif">{groupLabel(g.key)}</h2>
           {g.entries.map(e => <BookingCard key={e.bookingNumber} entry={e} />)}
-        </div>
+        </section>
       ))}
     </div>
   )
@@ -97,12 +99,12 @@ function InCustodyPage({ roster, status }) {
     .filter(byName(search))
   return (
     <Layout status={status}>
-      <Nav search={search} setSearch={setSearch} />
+      <Lede status={status} search={search} setSearch={setSearch} />
       {!roster.data ? <Loading error={roster.error} /> : (
         <CardList
           entries={entries}
           groupKey={e => e.bookingDate || ''}
-          groupLabel={k => `Booked ${formatCountyDate(k) || 'date unknown'}`}
+          groupLabel={k => `Booked ${dayHeading(k)}`}
           emptyText={search ? 'No records match your search.' : 'No one is listed in custody right now.'}
         />
       )}
@@ -118,7 +120,7 @@ function ReleasedPage({ roster, status }) {
     .filter(byName(search))
   return (
     <Layout status={status}>
-      <Nav search={search} setSearch={setSearch} />
+      <Lede status={status} search={search} setSearch={setSearch} />
       <div className="notice">
         Release times are <strong>detected</strong>: the county doesn't publish them, so each one is the
         first time we saw the person gone from the roster. The real release happened between the
@@ -128,7 +130,7 @@ function ReleasedPage({ roster, status }) {
         <CardList
           entries={entries}
           groupKey={e => pacificDay(e.releasedAt)}
-          groupLabel={k => `Released ${formatCountyDate(k)}`}
+          groupLabel={k => `Released ${dayHeading(k)}`}
           emptyText={search ? 'No records match your search.' : 'No releases recorded yet.'}
         />
       )}
@@ -140,9 +142,12 @@ function HistoryPage({ roster, status }) {
   const [search, setSearch] = useState('')
   return (
     <Layout status={status}>
-      <Nav search={search} setSearch={setSearch} />
+      <Lede
+        title={{ text: 'Booked and Released Log', sub: `Newest first · releases from the last ${roster.data?.windowDays ?? 90} days` }}
+        search={search} setSearch={setSearch}
+      />
       {!roster.data ? <Loading error={roster.error} /> : (
-        <HistoryLog entries={roster.data.records.filter(byName(search))} search={search} windowDays={roster.data.windowDays} />
+        <HistoryLog entries={roster.data.records.filter(byName(search))} search={search} />
       )}
     </Layout>
   )
@@ -152,8 +157,7 @@ function StatsPage({ status }) {
   const stats = useJSON('stats.json')
   return (
     <Layout status={status}>
-      <Nav showSearch={false} />
-      {!stats.data ? <Loading error={stats.error} /> : <Stats data={stats.data} />}
+      {!stats.data ? <><Lede title={{ text: 'Jail Statistics' }} /><Loading error={stats.error} /></> : <Stats data={stats.data} />}
     </Layout>
   )
 }
@@ -161,7 +165,7 @@ function StatsPage({ status }) {
 function AboutPage({ status }) {
   return (
     <Layout status={status}>
-      <Nav showSearch={false} />
+      <Lede title={{ text: 'About this site' }} />
       <About status={status} />
     </Layout>
   )

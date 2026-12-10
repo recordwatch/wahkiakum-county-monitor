@@ -1,8 +1,9 @@
-import { formatCountyDate, formatTime, pacificDay, aboutDuration } from '../format'
+import { dayHeading, formatTime, pacificDay, aboutDuration } from '../format'
+import { displayName } from '../names'
 
 // Bookings are grouped by the county's booking DATE (it has no time).
 // Releases are grouped by the Pacific day we detected them.
-export default function HistoryLog({ entries, search, windowDays }) {
+export default function HistoryLog({ entries, search }) {
   const days = {}
   const day = k => (days[k] ||= { booked: [], released: [] })
 
@@ -18,24 +19,19 @@ export default function HistoryLog({ entries, search, windowDays }) {
 
   return (
     <div className="history-log">
-      <div className="history-header">
-        <h2>Booked and Released Log</h2>
-        <p className="history-subtitle">Newest first · releases from the last {windowDays} days</p>
-      </div>
-
       {sorted.map(date => {
         const { booked, released } = days[date]
         return (
-          <div key={date} className="history-day">
-            <div className="history-date">{formatCountyDate(date)}</div>
+          <section key={date} className="history-day">
+            <h2 className="date-label serif">{dayHeading(date)}</h2>
 
             {booked.length > 0 && (
               <div className="history-section">
-                <div className="history-section-title">Booked ({booked.length})</div>
+                <h3 className="section-label">Booked · {booked.length}</h3>
                 <ul className="history-list">
                   {booked.map(e => (
                     <li key={e.bookingNumber} className="history-item">
-                      <span className="history-name">{e.name}</span>
+                      <span className="inmate-name">{displayName(e.name)}</span>
                       <span className="history-meta">
                         Booking #{e.bookingNumber}
                         {e.seenOnFirstRun && ' · already in custody when monitoring began'}
@@ -51,13 +47,13 @@ export default function HistoryLog({ entries, search, windowDays }) {
 
             {released.length > 0 && (
               <div className="history-section">
-                <div className="history-section-title">Released ({released.length})</div>
+                <h3 className="section-label released">Released · {released.length}</h3>
                 <ul className="history-list">
                   {released.map(e => {
                     const held = aboutDuration(e.bookingDate, e.releasedAt)
                     return (
                       <li key={e.bookingNumber} className="history-item">
-                        <span className="history-name">{e.name}</span>
+                        <span className="inmate-name">{displayName(e.name)}</span>
                         <span className="history-meta">
                           Gone from the roster between {formatTime(e.lastSeenInCustodyAt)} and {formatTime(e.releasedAt)} (detected)
                           {held && <span className="history-time-served"> · Held {held}</span>}
@@ -71,7 +67,7 @@ export default function HistoryLog({ entries, search, windowDays }) {
                 </ul>
               </div>
             )}
-          </div>
+          </section>
         )
       })}
     </div>
