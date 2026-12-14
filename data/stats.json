@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T11:07:19-08:00",
+  "generatedAt": "2026-12-14T11:37:20-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
@@ -7,8 +7,8 @@
   },
   "bookingCounts": {
     "total": 21,
-    "inCustody": 5,
-    "released": 16,
+    "inCustody": 4,
+    "released": 17,
     "launchCohort": 4
   },
   "gender": {
@@ -253,11 +253,11 @@
     "note": "Bail set by the court, not bail posted. Per booking: the highest amount set on any one charge. $0.00 is ambiguous (no bail, held without bail, or not yet set)."
   },
   "stay": {
-    "n": 16,
-    "releasedTotal": 16,
+    "n": 17,
+    "releasedTotal": 17,
     "approximate": true,
-    "medianDays": 5.1,
-    "meanDays": 12.5,
+    "medianDays": 4.4,
+    "meanDays": 11.9,
     "histogram": [
       {
         "label": "< 1 day",
@@ -265,7 +265,7 @@
       },
       {
         "label": "1–2 days",
-        "count": 1
+        "count": 2
       },
       {
         "label": "2–3 days",
