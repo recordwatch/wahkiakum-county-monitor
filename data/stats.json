@@ -1,56 +1,56 @@
 {
-  "generatedAt": "2026-12-17T22:37:17-08:00",
+  "generatedAt": "2026-12-17T23:07:19-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
-    "to": "2026-12-13"
+    "to": "2026-12-17"
   },
   "bookingCounts": {
-    "total": 21,
-    "inCustody": 4,
+    "total": 22,
+    "inCustody": 5,
     "released": 17,
     "launchCohort": 4
   },
   "gender": {
-    "n": 21,
+    "n": 22,
     "rows": [
       {
         "label": "Male",
-        "count": 20,
-        "pct": 95.2
+        "count": 21,
+        "pct": 95.5
       },
       {
         "label": "Female",
         "count": 1,
-        "pct": 4.8
+        "pct": 4.5
       }
     ]
   },
   "race": {
-    "n": 21,
+    "n": 22,
     "rows": [
       {
         "label": "White",
-        "count": 17,
-        "pct": 81
+        "count": 18,
+        "pct": 81.8
       },
       {
         "label": "Unknown",
         "count": 3,
-        "pct": 14.3
+        "pct": 13.6
       },
       {
         "label": "Black",
         "count": 1,
-        "pct": 4.8
+        "pct": 4.5
       }
     ]
   },
   "age": {
-    "n": 21,
+    "n": 22,
     "note": "Age as shown on the county detail page the last time we read it.",
     "median": 37,
-    "mean": 41.8,
+    "mean": 41.1,
     "histogram": [
       {
         "label": "18–25",
@@ -58,7 +58,7 @@
       },
       {
         "label": "26–35",
-        "count": 4
+        "count": 5
       },
       {
         "label": "36–45",
@@ -303,12 +303,12 @@
       },
       {
         "month": "2026-12",
-        "count": 3
+        "count": 4
       }
     ]
   },
   "repeatBookings": {
-    "people": 19,
+    "people": 20,
     "withMoreThanOneBooking": 2,
     "note": "Matched on the county Inmate ID. Only bookings seen since tracking began."
   }
