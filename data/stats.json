@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T23:07:19-08:00",
+  "generatedAt": "2026-12-17T23:37:12-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
@@ -79,12 +79,12 @@
     ]
   },
   "topCharges": {
-    "n": 21,
+    "n": 22,
     "unit": "bookings",
     "rows": [
       {
         "label": "Other",
-        "count": 9
+        "count": 10
       },
       {
         "label": "Assault",
@@ -137,12 +137,12 @@
     ]
   },
   "crimeTypes": {
-    "n": 21,
+    "n": 22,
     "unit": "bookings",
     "rows": [
       {
         "label": "Other",
-        "count": 10
+        "count": 11
       },
       {
         "label": "Violent",
@@ -175,54 +175,54 @@
     ]
   },
   "chargeLevels": {
-    "n": 35,
+    "n": 36,
     "rows": [
       {
         "label": "U",
-        "count": 12,
-        "pct": 34.3
+        "count": 13,
+        "pct": 36.1
       },
       {
         "label": "G",
         "count": 5,
-        "pct": 14.3
+        "pct": 13.9
       },
       {
         "label": "A",
         "count": 5,
-        "pct": 14.3
+        "pct": 13.9
       },
       {
         "label": "B",
         "count": 4,
-        "pct": 11.4
+        "pct": 11.1
       },
       {
         "label": "Unknown",
         "count": 4,
-        "pct": 11.4
+        "pct": 11.1
       },
       {
         "label": "M",
         "count": 4,
-        "pct": 11.4
+        "pct": 11.1
       },
       {
         "label": "F",
         "count": 1,
-        "pct": 2.9
+        "pct": 2.8
       }
     ],
     "unit": "charges",
     "note": "County-published Level code, per charge."
   },
   "agencies": {
-    "n": 21,
+    "n": 22,
     "unit": "bookings",
     "rows": [
       {
         "label": "WCSO",
-        "count": 18
+        "count": 19
       },
       {
         "label": "WSP",
@@ -244,9 +244,9 @@
     "note": "Arresting agency as published per charge; each booking counted once per agency."
   },
   "bail": {
-    "n": 21,
+    "n": 22,
     "withBailSet": 6,
-    "noBailAmount": 15,
+    "noBailAmount": 16,
     "median": 100750,
     "min": 1000,
     "max": 500000,
