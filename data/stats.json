@@ -1,60 +1,60 @@
 {
-  "generatedAt": "2026-12-21T06:37:36-08:00",
+  "generatedAt": "2026-12-21T07:07:20-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
-    "to": "2026-12-17"
+    "to": "2026-12-21"
   },
   "bookingCounts": {
-    "total": 22,
-    "inCustody": 4,
+    "total": 23,
+    "inCustody": 5,
     "released": 18,
     "launchCohort": 4
   },
   "gender": {
-    "n": 22,
+    "n": 23,
     "rows": [
       {
         "label": "Male",
-        "count": 21,
-        "pct": 95.5
+        "count": 22,
+        "pct": 95.7
       },
       {
         "label": "Female",
         "count": 1,
-        "pct": 4.5
+        "pct": 4.3
       }
     ]
   },
   "race": {
-    "n": 22,
+    "n": 23,
     "rows": [
       {
         "label": "White",
         "count": 18,
-        "pct": 81.8
+        "pct": 78.3
       },
       {
         "label": "Unknown",
         "count": 3,
-        "pct": 13.6
+        "pct": 13
       },
       {
         "label": "Black",
-        "count": 1,
-        "pct": 4.5
+        "count": 2,
+        "pct": 8.7
       }
     ]
   },
   "age": {
-    "n": 22,
+    "n": 23,
     "note": "Age as shown on the county detail page the last time we read it.",
     "median": 37,
-    "mean": 41.1,
+    "mean": 40.3,
     "histogram": [
       {
         "label": "18–25",
-        "count": 4
+        "count": 5
       },
       {
         "label": "26–35",
@@ -79,7 +79,7 @@
     ]
   },
   "topCharges": {
-    "n": 22,
+    "n": 23,
     "unit": "bookings",
     "rows": [
       {
@@ -105,6 +105,10 @@
       {
         "label": "Homicide",
         "count": 2
+      },
+      {
+        "label": "Failure to Register (Sex Offender)",
+        "count": 1
       },
       {
         "label": "Domestic Violence",
@@ -137,7 +141,7 @@
     ]
   },
   "crimeTypes": {
-    "n": 22,
+    "n": 23,
     "unit": "bookings",
     "rows": [
       {
@@ -155,6 +159,10 @@
       {
         "label": "Court / Supervision",
         "count": 2
+      },
+      {
+        "label": "Sex Offense",
+        "count": 1
       },
       {
         "label": "Order Violations",
@@ -175,54 +183,54 @@
     ]
   },
   "chargeLevels": {
-    "n": 36,
+    "n": 37,
     "rows": [
       {
         "label": "U",
         "count": 13,
-        "pct": 36.1
+        "pct": 35.1
       },
       {
         "label": "G",
-        "count": 5,
-        "pct": 13.9
+        "count": 6,
+        "pct": 16.2
       },
       {
         "label": "A",
         "count": 5,
-        "pct": 13.9
+        "pct": 13.5
       },
       {
         "label": "B",
         "count": 4,
-        "pct": 11.1
+        "pct": 10.8
       },
       {
         "label": "Unknown",
         "count": 4,
-        "pct": 11.1
+        "pct": 10.8
       },
       {
         "label": "M",
         "count": 4,
-        "pct": 11.1
+        "pct": 10.8
       },
       {
         "label": "F",
         "count": 1,
-        "pct": 2.8
+        "pct": 2.7
       }
     ],
     "unit": "charges",
     "note": "County-published Level code, per charge."
   },
   "agencies": {
-    "n": 22,
+    "n": 23,
     "unit": "bookings",
     "rows": [
       {
         "label": "WCSO",
-        "count": 19
+        "count": 20
       },
       {
         "label": "WSP",
@@ -244,10 +252,10 @@
     "note": "Arresting agency as published per charge; each booking counted once per agency."
   },
   "bail": {
-    "n": 22,
-    "withBailSet": 6,
+    "n": 23,
+    "withBailSet": 7,
     "noBailAmount": 16,
-    "median": 100750,
+    "median": 1500,
     "min": 1000,
     "max": 500000,
     "note": "Bail set by the court, not bail posted. Per booking: the highest amount set on any one charge. $0.00 is ambiguous (no bail, held without bail, or not yet set)."
@@ -303,12 +311,12 @@
       },
       {
         "month": "2026-12",
-        "count": 4
+        "count": 5
       }
     ]
   },
   "repeatBookings": {
-    "people": 20,
+    "people": 21,
     "withMoreThanOneBooking": 2,
     "note": "Matched on the county Inmate ID. Only bookings seen since tracking began."
   }
