@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T14:37:18-08:00",
+  "generatedAt": "2026-12-21T18:37:20-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
@@ -88,7 +88,7 @@
       },
       {
         "label": "Assault",
-        "count": 3
+        "count": 4
       },
       {
         "label": "Failure to Appear",
@@ -108,6 +108,14 @@
       },
       {
         "label": "Failure to Register (Sex Offender)",
+        "count": 1
+      },
+      {
+        "label": "Sex Offense",
+        "count": 1
+      },
+      {
+        "label": "Harassment",
         "count": 1
       },
       {
@@ -150,11 +158,15 @@
       },
       {
         "label": "Violent",
-        "count": 4
+        "count": 5
       },
       {
         "label": "Traffic / DUI",
         "count": 4
+      },
+      {
+        "label": "Order Violations",
+        "count": 2
       },
       {
         "label": "Court / Supervision",
@@ -162,10 +174,6 @@
       },
       {
         "label": "Sex Offense",
-        "count": 1
-      },
-      {
-        "label": "Order Violations",
         "count": 1
       },
       {
@@ -183,42 +191,42 @@
     ]
   },
   "chargeLevels": {
-    "n": 37,
+    "n": 40,
     "rows": [
       {
         "label": "U",
-        "count": 13,
-        "pct": 35.1
+        "count": 14,
+        "pct": 35
       },
       {
         "label": "G",
         "count": 6,
-        "pct": 16.2
+        "pct": 15
       },
       {
         "label": "A",
-        "count": 5,
-        "pct": 13.5
+        "count": 6,
+        "pct": 15
       },
       {
         "label": "B",
-        "count": 4,
-        "pct": 10.8
+        "count": 5,
+        "pct": 12.5
       },
       {
         "label": "Unknown",
         "count": 4,
-        "pct": 10.8
+        "pct": 10
       },
       {
         "label": "M",
         "count": 4,
-        "pct": 10.8
+        "pct": 10
       },
       {
         "label": "F",
         "count": 1,
-        "pct": 2.7
+        "pct": 2.5
       }
     ],
     "unit": "charges",
