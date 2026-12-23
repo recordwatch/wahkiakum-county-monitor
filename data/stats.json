@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T18:37:20-08:00",
+  "generatedAt": "2026-12-22T19:07:18-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
@@ -107,6 +107,14 @@
         "count": 2
       },
       {
+        "label": "Interference with DV Reporting",
+        "count": 1
+      },
+      {
+        "label": "Kidnapping / Unlawful Imprisonment",
+        "count": 1
+      },
+      {
         "label": "Failure to Register (Sex Offender)",
         "count": 1
       },
@@ -166,7 +174,7 @@
       },
       {
         "label": "Order Violations",
-        "count": 2
+        "count": 3
       },
       {
         "label": "Court / Supervision",
@@ -191,42 +199,47 @@
     ]
   },
   "chargeLevels": {
-    "n": 41,
+    "n": 43,
     "rows": [
       {
         "label": "U",
         "count": 14,
-        "pct": 34.1
+        "pct": 32.6
       },
       {
         "label": "G",
-        "count": 7,
-        "pct": 17.1
+        "count": 8,
+        "pct": 18.6
       },
       {
         "label": "A",
         "count": 6,
-        "pct": 14.6
+        "pct": 14
       },
       {
         "label": "B",
         "count": 5,
-        "pct": 12.2
+        "pct": 11.6
       },
       {
         "label": "Unknown",
         "count": 4,
-        "pct": 9.8
+        "pct": 9.3
       },
       {
         "label": "M",
         "count": 4,
-        "pct": 9.8
+        "pct": 9.3
+      },
+      {
+        "label": "C",
+        "count": 1,
+        "pct": 2.3
       },
       {
         "label": "F",
         "count": 1,
-        "pct": 2.4
+        "pct": 2.3
       }
     ],
     "unit": "charges",
@@ -239,6 +252,10 @@
       {
         "label": "WCSO",
         "count": 21
+      },
+      {
+        "label": "Unknown",
+        "count": 1
       },
       {
         "label": "WSP",
