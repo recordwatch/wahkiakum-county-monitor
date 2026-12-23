@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:37:16-08:00",
+  "generatedAt": "2026-12-23T13:07:20-08:00",
   "trackingSince": "2026-10-10T13:10:45-07:00",
   "bookingDateRange": {
     "from": "2025-07-28",
@@ -278,8 +278,8 @@
   },
   "bail": {
     "n": 24,
-    "withBailSet": 7,
-    "noBailAmount": 17,
+    "withBailSet": 8,
+    "noBailAmount": 16,
     "median": 1500,
     "min": 1000,
     "max": 500000,
