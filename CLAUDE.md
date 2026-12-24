@@ -164,7 +164,7 @@ JSON can't be noindexed on Pages. Going private later can't recall clones.
 | Notifications | On failure |
 
 Token: fine-grained, Actions read/write, add this repo to the existing county
-token. Token expiry: **2027-08-11** (also put it on a calendar; every county trigger on this token stops then). Renaming the
+token. Token expiry: **2027-08-20** (renewed 2026-12-24) (also put it on a calendar; every county trigger on this token stops then). Renaming the
 workflow file breaks the URL.
 
 ## Site (`frontend/`, GitHub Pages)
