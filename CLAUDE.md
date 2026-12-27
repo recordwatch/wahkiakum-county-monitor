@@ -163,8 +163,13 @@ JSON can't be noindexed on Pages. Going private later can't recall clones.
 | Schedule | `7,37 * * * *`, timezone America/Los_Angeles |
 | Notifications | On failure |
 
-Token: fine-grained, Actions read/write, add this repo to the existing county
-token. Token expiry: **2027-08-20** (renewed 2026-12-24) (also put it on a calendar; every county trigger on this token stops then). Renaming the
+Token: fine-grained, Actions read/write. Each cron-job.org job has its own
+token, not one shared token (corrected 2026-12-27). This repo's is **"wahkiakum
+roster"**, expiry **2027-08-11** (matched by name in GitHub's token list on
+2026-12-27; not yet confirmed from a run). Put it on a calendar: the trigger
+stops then. To see which token a job sends, open its latest attempt's DETAILS in
+cron-job.org: GitHub's reply header `github-authentication-token-expiration`
+is that token's expiry date. Renaming the
 workflow file breaks the URL.
 
 ## Site (`frontend/`, GitHub Pages)
