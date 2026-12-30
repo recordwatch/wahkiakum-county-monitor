@@ -23,6 +23,37 @@ export function formatDateTime(iso) {
   }).format(d);
 }
 
+// Page-wide look for dates, matching the dateline at the top ("Wednesday,
+// December 30, 2026"): the month is spelled out and times are 12-hour with no
+// seconds. These two read full ISO timestamps; prettyCountyDate reads the
+// county's date-only YYYY-MM-DD from its digits, so no Date object shifts it.
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2026-04-30" → "Apr 30, 2026" (no Date object, no timezone shift). */
+export function prettyCountyDate(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || '');
+  if (!m || +m[2] < 1 || +m[2] > 12) return '';
+  return `${SHORT_MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}`;
+}
+
+/** ISO timestamp → "Oct 10, 2026, 1:10 PM" in Pacific. */
+export function prettyDateTime(iso) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d)) return '';
+  const day = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric' }).format(d);
+  const clock = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d);
+  return `${day}, ${clock}`;
+}
+
+/** ISO timestamp → "Saturday, October 10, 2026, 1:10 PM" in Pacific, for the lede lines. */
+export function longDateTime(iso) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d)) return '';
+  const day = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(d);
+  const clock = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d);
+  return `${day}, ${clock}`;
+}
+
 /** ISO timestamp → "1:10 PM" in Pacific. */
 export function formatTime(iso) {
   const d = new Date(iso);

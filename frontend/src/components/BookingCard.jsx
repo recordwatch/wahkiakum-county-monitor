@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  formatCountyDate, formatDateTime, aboutDuration, aboutDaysSince,
+  prettyCountyDate, prettyDateTime, aboutDuration, aboutDaysSince,
   formatMoney, formatHeight, formatRace, formatSex,
 } from '../format'
 import { displayName } from '../names'
@@ -10,10 +10,10 @@ import { displayName } from '../names'
 function staleNote(e) {
   if (e.status !== 'in_custody') return null
   if (e.missingSince) {
-    return `Not on the county's roster since ${formatDateTime(e.missingSince)}, but the county's detail page didn't confirm a release. Status may be out of date.`
+    return `Not on the county's roster since ${prettyDateTime(e.missingSince)}, but the county's detail page didn't confirm a release. Status may be out of date.`
   }
   if (e.detailStatus === 'failed') {
-    return `The county's detail page couldn't be read on the last check${e.detailFetchedAt ? `; details shown are from ${formatDateTime(e.detailFetchedAt)}` : ''}.`
+    return `The county's detail page couldn't be read on the last check${e.detailFetchedAt ? `; details shown are from ${prettyDateTime(e.detailFetchedAt)}` : ''}.`
   }
   if (e.detailStatus === 'disagrees') {
     return "The county's roster lists this person, but its detail page says released. Status may be out of date."
@@ -42,7 +42,7 @@ export default function BookingCard({ entry: e }) {
         <span className="inmate-name">{displayName(e.name)}</span>
         <span className="inmate-meta">
           {held && <span className="inmate-held">{isReleased ? 'Held' : 'In custody'} {held}</span>}
-          <span className="inmate-time">Booked {formatCountyDate(e.bookingDate) || 'date unknown'}</span>
+          <span className="inmate-time">Booked {prettyCountyDate(e.bookingDate) || 'date unknown'}</span>
           <span className={`tag ${isReleased ? 'tag-released' : 'tag-custody'}`}>
             {isReleased ? 'Released' : 'In Custody'}
           </span>
@@ -61,7 +61,7 @@ export default function BookingCard({ entry: e }) {
           <div className="detail-row">
             <span className="detail-label">Released</span>
             <span className="detail-value">
-              Between {formatDateTime(e.lastSeenInCustodyAt)} and {formatDateTime(e.releasedAt)}
+              Between {prettyDateTime(e.lastSeenInCustodyAt)} and {prettyDateTime(e.releasedAt)}
               <span className="approx"> (detected; the county doesn't publish release times)</span>
             </span>
           </div>
@@ -69,7 +69,7 @@ export default function BookingCard({ entry: e }) {
         {!isReleased && e.schedRelease && (
           <div className="detail-row">
             <span className="detail-label">Scheduled release (county)</span>
-            <span className="detail-value">{formatCountyDate(e.schedRelease)}</span>
+            <span className="detail-value">{prettyCountyDate(e.schedRelease)}</span>
           </div>
         )}
 
@@ -100,7 +100,7 @@ export default function BookingCard({ entry: e }) {
                     {c.cashAmount > 0 && <> · Cash: {formatMoney(c.cashAmount)}</>}
                   </div>
                 )}
-                {c.nextCourtDate && <div className="charge-sub">Next court date: {formatCountyDate(c.nextCourtDate)}</div>}
+                {c.nextCourtDate && <div className="charge-sub">Next court date: {prettyCountyDate(c.nextCourtDate)}</div>}
                 {c.arrestAgency && <div className="charge-sub">Arresting agency: {c.arrestAgency}</div>}
               </div>
             ))}
