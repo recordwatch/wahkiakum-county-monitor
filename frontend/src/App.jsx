@@ -76,11 +76,11 @@ function groupBy(entries, keyFn) {
   return groups
 }
 
-function CardList({ entries, groupKey, groupLabel, emptyText }) {
+function CardList({ entries, groupKey, groupLabel, emptyText, showCount = true }) {
   if (!entries.length) return <div className="empty">{emptyText}</div>
   return (
     <div className="log">
-      <div className="log-count">{entries.length} record{entries.length !== 1 ? 's' : ''}</div>
+      {showCount && <div className="log-count">{entries.length} record{entries.length !== 1 ? 's' : ''}</div>}
       {groupBy(entries, groupKey).map(g => (
         <section key={g.key}>
           <h2 className="date-label serif">{groupLabel(g.key)}</h2>
@@ -104,6 +104,7 @@ function InCustodyPage({ roster, status }) {
         <CardList
           entries={entries}
           groupKey={e => e.bookingDate || ''}
+          showCount={search.trim() !== ''}
           groupLabel={k => `Booked ${dayHeading(k)}`}
           emptyText={search ? 'No records match your search.' : 'No one is listed in custody right now.'}
         />

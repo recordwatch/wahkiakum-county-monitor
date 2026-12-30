@@ -1,4 +1,4 @@
-import { formatCountyDate, formatDateTime, formatMoney } from '../format'
+import { prettyCountyDate, prettyDateTime, formatMoney } from '../format'
 
 // Every number on this page comes from data/stats.json, which holds counts
 // only. Each card shows its n; the header shows the date range and "as of".
@@ -59,9 +59,9 @@ export default function Stats({ data: s }) {
       <section className="lede" aria-label="Jail Statistics">
         <p className="serif">
           Jail Statistics
-          <span className="lede-sub">As of {formatDateTime(s.generatedAt)} · monitoring since {formatDateTime(s.trackingSince)}</span>
+          <span className="lede-sub">As of {prettyDateTime(s.generatedAt)} · monitoring since {prettyDateTime(s.trackingSince)}</span>
           {range?.from && (
-            <span className="lede-sub">Booking dates {formatCountyDate(range.from)} – {formatCountyDate(range.to)}</span>
+            <span className="lede-sub">Booking dates {prettyCountyDate(range.from)} – {prettyCountyDate(range.to)}</span>
           )}
         </p>
       </section>
@@ -130,7 +130,7 @@ export default function Stats({ data: s }) {
       </Card>
 
       <div className="stats-grid-2">
-        <Card title="Bookings by month" note={`By county booking date, from ${formatCountyDate(s.bookingsByMonth.since) || 'the first check'} on.`}>
+        <Card title="Bookings by month" note={`By county booking date, from ${prettyCountyDate(s.bookingsByMonth.since) || 'the first check'} on.`}>
           <CountTable rows={s.bookingsByMonth.rows.map(r => ({ label: r.month, count: r.count }))} />
         </Card>
         <Card title="Repeat bookings" note={s.repeatBookings.note}>

@@ -203,6 +203,12 @@ workflow file breaks the URL.
   Playwright pass in Chromium at 1200px and 390px (no console errors, no
   horizontal overflow). **Not tested in Safari** (no WebKit in the cloud box).
 
+## Look
+- Gray look since 2026-12-30, shared with wajaildata.org: palette in `frontend/src/theme.css` (from `mason-jail-roster` `GRAY_COLORS`), Barlow Condensed headings, Lato body, Cardo italic names in a lighter card, charcoal top bar, double line kept under the header
+- Light only: dark mode and its toggle were removed (user's call); page is cream `#F2EFE6`, name cards `#FBF9F4`
+- Red, yellow and green are only for data, never decoration; no blue
+- Dates read like the dateline at the top: `prettyDateTime`, `longDateTime` and `prettyCountyDate` in `frontend/src/format.js`. County dates are still read from their digits, never through a Date object
+
 ## Analytics
 GA tag `G-LD86GBGC48` (shared property for wajaildata.org and every county
 monitor, `content_group: 'wahkiakum'`) sits at the end of `<head>`. It replaced
